@@ -1,0 +1,45 @@
+{
+  "hosting": {
+    "site": "certare",
+    "public": "dist/certare/browser",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "index.csr.html"],
+    "redirects": [
+      { "source": "/", "destination": "/es", "type": 301 },
+      { "source": "/products/list", "destination": "/es/servicios", "type": 301 },
+      { "source": "/products/**", "destination": "/es/servicios", "type": 301 },
+      { "source": "/agency/schedule", "destination": "/es/contacto", "type": 301 },
+      { "source": "/agency/about", "destination": "/es/sobre-certare", "type": 301 },
+      { "source": "/agency/insights/:id", "destination": "/es/articulos/:id", "type": 301 },
+      { "source": "/agency/**", "destination": "/es", "type": 301 },
+      { "source": "/legal/privacy", "destination": "/es/privacidad", "type": 301 },
+      { "source": "/auth/**", "destination": "/es", "type": 301 },
+      { "source": "/sales/**", "destination": "/es", "type": 301 }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+          { "key": "X-Frame-Options", "value": "DENY" },
+          { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+          { "key": "Strict-Transport-Security", "value": "max-age=31536000" }
+        ]
+      },
+      {
+        "source": "**/*.@(js|css|woff|woff2)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      },
+      {
+        "source": "**/*.@(png|svg|txt|xml)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      }
+    ]
+  }
+}

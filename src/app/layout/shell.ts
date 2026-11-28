@@ -16,9 +16,9 @@ import { href, otherLang } from '../i18n/paths';
     <a class="skip-link" href="#main">{{ ui.skip[lang()] }}</a>
     <header class="site-header">
       <div class="wrap site-header__bar">
-        <a class="brand" [routerLink]="links().home" aria-label="Certare">
+        <a class="brand" [routerLink]="links().home">
           <span class="brand__mark" aria-hidden="true">C<span class="brand__dot"></span></span>
-          <span class="brand__word">CERTARE</span>
+          <span class="brand__word">Certare</span>
         </a>
         <nav id="site-nav" class="site-nav" [class.is-open]="menuOpen()" [attr.aria-label]="ui.nav.label[lang()]">
           <a [routerLink]="links().services" [queryParams]="{ p: 'ai' }">{{ ui.nav.ai[lang()] }}</a>
@@ -26,8 +26,9 @@ import { href, otherLang } from '../i18n/paths';
           <a [routerLink]="links().process" routerLinkActive="is-active">{{ ui.nav.process[lang()] }}</a>
           <a [routerLink]="links().insights" routerLinkActive="is-active">{{ ui.nav.insights[lang()] }}</a>
           <a [routerLink]="links().about" routerLinkActive="is-active">{{ ui.nav.about[lang()] }}</a>
-          <a class="site-nav__lang" [routerLink]="page.alternateHref()" [attr.hreflang]="other()"
-             [attr.lang]="other()" [attr.aria-label]="ui.nav.switchToLabel[lang()]">{{ ui.nav.switchTo[lang()] }}</a>
+          <a class="site-nav__lang" [routerLink]="page.alternateHref()" [attr.hreflang]="other()">
+            <span [attr.lang]="other()">{{ ui.nav.switchTo[lang()] }}</span><span class="visually-hidden"> — {{ ui.nav.switchToLabel[lang()] }}</span>
+          </a>
         </nav>
         <div class="site-header__actions">
           <a class="btn btn--primary btn--sm" [routerLink]="links().contact">{{ ui.nav.cta[lang()] }}</a>
@@ -49,7 +50,7 @@ import { href, otherLang } from '../i18n/paths';
 
     <footer class="site-footer">
       <div class="wrap site-footer__inner">
-        <p class="site-footer__brand"><span class="brand__word">CERTARE</span> · {{ ui.brandTagline[lang()] }}</p>
+        <p class="site-footer__brand"><span class="brand__word">Certare</span> · {{ ui.brandTagline[lang()] }}</p>
         <nav class="site-footer__nav" [attr.aria-label]="ui.footer.label[lang()]">
           <a [routerLink]="links().services">{{ ui.nav.services[lang()] }}</a>
           <a [routerLink]="links().insights">{{ ui.nav.insights[lang()] }}</a>

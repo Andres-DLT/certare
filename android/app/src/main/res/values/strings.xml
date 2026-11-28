@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Certare</string>
+    <string name="title_activity_main">Certare</string>
+    <string name="package_name">com.certare.app</string>
+    <string name="custom_url_scheme">com.certare.app</string>
+</resources>

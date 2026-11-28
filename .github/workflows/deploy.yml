@@ -1,0 +1,48 @@
+# Deploys the site to Firebase Hosting (site "certare" in project smartfoodie-dda27).
+# Pull requests from this repository get a preview URL; production only runs by hand from the Actions tab.
+# Needs the repository secret FIREBASE_SERVICE_ACCOUNT_SMARTFOODIE_DDA27.
+name: Deploy
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'preview: temporary URL · live: replaces certare.web.app'
+        type: choice
+        options: [preview, live]
+        default: preview
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check the Firebase secret
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SMARTFOODIE_DDA27 }}
+        run: |
+          if [ -z "$SA" ]; then
+            echo "::error::Add the FIREBASE_SERVICE_ACCOUNT_SMARTFOODIE_DDA27 secret to this repository first."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:ci
+      - run: npm run build
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SMARTFOODIE_DDA27 }}
+          projectId: smartfoodie-dda27
+          channelId: ${{ (github.event_name == 'workflow_dispatch' && inputs.target == 'live') && 'live' || '' }}
+          expires: 7d

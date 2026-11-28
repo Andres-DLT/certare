@@ -22,7 +22,7 @@ export const UI = {
     cta: { es: 'Agenda una llamada', en: 'Book a call' },
     menu: { es: 'Menú', en: 'Menu' },
     switchTo: { es: 'English', en: 'Español' },
-    switchToLabel: { es: 'Ver esta página en inglés', en: 'Ver esta página en español' },
+    switchToLabel: { es: 'ver esta página en inglés', en: 'view this page in Spanish' },
   },
 
   footer: {

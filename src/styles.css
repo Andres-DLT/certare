@@ -101,7 +101,7 @@ main:focus { outline: none; }
   border-radius: 9px; background: var(--text); color: var(--bg); font-family: var(--font-display); font-weight: 700; font-size: 21px;
 }
 .brand__dot { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 1px; background: var(--accent); }
-.brand__word { font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: 0.22em; }
+.brand__word { font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; }
 .site-nav { display: flex; align-items: center; gap: 4px; font-size: 15px; }
 .site-nav a { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 12px; border-radius: 999px; color: var(--text-2); text-decoration: none; }
 .site-nav a:hover, .site-nav a.is-active { color: var(--text); background: var(--surface); }
